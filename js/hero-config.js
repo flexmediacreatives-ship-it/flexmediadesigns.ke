@@ -1,5 +1,7 @@
 /* =====================================================================
-   HOMEPAGE HERO  -  edit ONLY this file to change the homepage slider
+   HOMEPAGE HERO  -  easiest way: use /admin-tool/ > "Homepage slides"
+   (add, remove, reorder slides; change picture, big word and the line under it).
+   You can also edit this file by hand:
    ---------------------------------------------------------------------
    1. Put your pictures in the folder:  assets/images/hero/
    2. Add each picture's file name to the "images" list below.
