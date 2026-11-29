@@ -23,7 +23,6 @@ button{font:700 14px Manrope,sans-serif;padding:9px 16px;border-radius:6px;borde
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--o);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
 dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88vh}dialog::backdrop{background:rgba(6,20,86,.55)}dialog .in{padding:18px;overflow:auto;max-height:86vh}
 .pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.pk button{padding:0;border:2px solid var(--ln);background:#fff;height:100px;overflow:hidden}.pk button:hover{border-color:var(--o)}.pk img{width:100%;height:100%;object-fit:cover}
-.hs>div>label:first-of-type{margin-top:0}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts button{padding:7px 12px;font-size:13px}.acts .del{color:var(--er);border-color:var(--er)}
 [hidden]{display:none!important}@media(max-width:640px){.slot{grid-template-columns:1fr}.slot img{width:100%}}
 </style></head><body>
 <header><img src="../assets/images/flex-media-logo.webp" alt="" width="36" height="36"><h1>Flex Media Designs <small>Admin tool</small></h1></header>
@@ -36,7 +35,7 @@ dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88
 <p><button id="btnConnect" class="go">Connect and load the site</button></p><div class="msg" id="cMsg"></div></section>
 
 <div id="app" hidden>
-<div class="tabs" id="tabs"><button data-t="upload" class="on">Upload designs</button><button data-t="gallery">Recategorize designs</button><button data-t="home">Homepage slides</button><button data-t="work">Our Work pictures</button></div>
+<div class="tabs" id="tabs"><button data-t="upload" class="on">Upload designs</button><button data-t="gallery">Recategorize designs</button><button data-t="home">Homepage pictures</button><button data-t="work">Our Work pictures</button></div>
 
 <section class="card" data-p="upload"><h2>Upload new designs</h2>
 <p class="hint">Every image is converted to high-quality compressed WebP (quality 80–92%, longest side up to 2000 px) in your browser before it is sent to GitHub. Anything that cannot be converted is rejected, so only WebP ever reaches the repository.</p>
@@ -47,7 +46,7 @@ dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88
 <div class="row"><div><label for="flt">Show</label><select id="flt"></select></div><div><label for="bulk">Move selected designs to</label><select id="bulk"></select></div><div style="flex:0"><button id="btnBulk" class="ghost">Move selected</button></div><div style="flex:0"><button id="btnAll" class="ghost">Select all shown</button></div></div>
 <div class="grid" id="galGrid" style="margin-top:16px"></div></section>
 
-<section class="card" data-p="home" hidden><h2>Homepage slides</h2><p class="hint">Each slide has a picture, a big word and a short line under it. The progress bars at the bottom of the homepage follow your slides: add a slide and a bar appears, remove one and a bar goes. Keep the big word short (one word works best) and keep the picture's subject on the right, because the picture sits on the right half of the homepage.</p><div id="heroSlots"></div><p style="margin-top:14px"><button id="btnAddSlide" class="go">+ Add a slide</button></p></section>
+<section class="card" data-p="home" hidden><h2>Homepage slider</h2><p class="hint">One picture for each word (Conceptualize, Design, Create, Deliver). The picture sits on the right half of the homepage, so keep the subject on the right.</p><div id="heroSlots"></div></section>
 <section class="card" data-p="work" hidden><h2>Our Work panels</h2><p class="hint">The background picture shown on each of the four panels on the Our Work page: Flyers, Campaign Flyers, Posters &amp; Banners, Brand &amp; Packaging.</p><div id="workSlots"></div></section>
 </div></main>
 
@@ -74,7 +73,7 @@ async function load(){
  const s=await snapshot();Object.assign(S,{head:s.head,treeSha:s.tree,list:s.list,sha:{}});
  const get=p=>{const e=s.list.find(x=>x.path===p);if(!e)throw new Error("Missing "+p+" in the repository.");S.sha[p]=e.sha;return blobText(e.sha)};
  const [hc,wc,gj]=await Promise.all(P3.map(get));
- H=evalCfg(hc).HERO_CONFIG;H.images=H.images||[];H.words=H.words||[];H.taglines=H.taglines||[];H.images.forEach((_,i)=>{H.words[i]=H.words[i]||"";H.taglines[i]=H.taglines[i]||""});H.words.length=H.taglines.length=H.images.length;W=evalCfg(wc).WORK_CONFIG;const g=JSON.parse(gj);S.gShape=Array.isArray(g)?"arr":"obj";
+ H=evalCfg(hc).HERO_CONFIG;W=evalCfg(wc).WORK_CONFIG;const g=JSON.parse(gj);S.gShape=Array.isArray(g)?"arr":"obj";
  G=(g.images||g).filter(x=>x&&x.src).map(x=>{if(!x.cat||!W.cats[x.cat]){const c=guess(x);x.cat=c.cat;x.service=x.service||c.service}return x});
  files.clear();dirty={g:0,h:0,w:0};
 }
@@ -121,17 +120,11 @@ function render(){
  const cnt={};G.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);
  $("#flt").innerHTML=`<option value="all">All designs (${G.length})</option>`+Object.keys(W.cats).map(k=>`<option value="${k}"${k===fl?" selected":""}>${esc(W.cats[k].title)} (${cnt[k]||0})</option>`).join("");
  const hp=f=>f.indexOf("/")>-1?f:"assets/images/hero/"+f;
- $("#heroSlots").innerHTML=H.images.map((f,i)=>hslot(i,thumb(hp(f)))).join("");
+ $("#heroSlots").innerHTML=H.images.map((f,i)=>slot("h"+i,"Slide "+(i+1)+" · "+((H.words||[])[i]||""),thumb(hp(f)))).join("");
  $("#workSlots").innerHTML=Object.keys(W.cats).map(k=>slot("w"+k,W.cats[k].title,thumb(W.cats[k].bg))).join("");
- updatePend()}
-function updatePend(){
- $("#pMsg").textContent="";const n=[...files.keys()].filter(p=>p.indexOf("/gallery/")>-1).length,ch=[dirty.g&&"gallery",dirty.h&&"homepage",dirty.w&&"Our Work"].filter(Boolean);
+ const n=[...files.keys()].filter(p=>p.indexOf("/gallery/")>-1).length,ch=[dirty.g&&"gallery",dirty.h&&"homepage",dirty.w&&"Our Work"].filter(Boolean);
  $("#pend").textContent=ch.length?`Unpublished: ${ch.join(", ")}${n?` · ${n} new image${n>1?"s":""}`:""}`:"No unpublished changes";$("#btnPub").disabled=!ch.length;
 }
-const hslot=(i,src)=>{const N=H.images.length;return`<div class="slot hs" data-i="${i}"><img src="${src}" alt=""><div><h3>Slide ${i+1} of ${N}</h3>
- <label>Big word</label><input type="text" class="hw" maxlength="24" value="${esc(H.words[i]||"")}" placeholder="e.g. Conceptualize">
- <label>Line under the word</label><input type="text" class="ht" maxlength="80" value="${esc(H.taglines[i]||"")}" placeholder="e.g. Every idea starts as a spark">
- <div class="acts"><button class="ghost pick" data-id="h${i}">Change picture</button><button class="ghost hup"${i?"":" disabled"}>↑ Move up</button><button class="ghost hdn"${i<N-1?"":" disabled"}>↓ Move down</button><button class="ghost hrm del"${N>1?"":" disabled"}>Remove slide</button></div></div></div>`};
 const slot=(id,t,src)=>`<div class="slot"><img src="${src}" alt=""><div><h3>${esc(t)}</h3><button class="ghost pick" data-id="${id}">Change picture</button></div></div>`;
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 
@@ -145,16 +138,7 @@ document.addEventListener("change",e=>{const c=e.target.closest(".it");if(!c)ret
  dirty.g=1;redraw()});
 document.addEventListener("click",e=>{
  const rm=e.target.closest(".rm");if(rm){const i=+rm.closest(".it").dataset.i,p="assets/images/gallery/"+G[i].src;URL.revokeObjectURL(files.get(p).url);files.delete(p);G.splice(i,1);dirty.g=G.some(x=>files.has("assets/images/gallery/"+x.src))||dirty.g;redraw()}
-
- const hs=e.target.closest(".hrm,.hup,.hdn");if(hs){const i=+hs.closest(".hs").dataset.i,K=["images","words","taglines"];
-  if(hs.classList.contains("hrm")){if(H.images.length<2)return;if(!confirm("Remove slide "+(i+1)+(H.words[i]?" ("+H.words[i]+")":"")+"? Its progress bar will be removed too."))return;K.forEach(k=>H[k].splice(i,1))}
-  else{const j=hs.classList.contains("hup")?i-1:i+1;if(j<0||j>=H.images.length)return;K.forEach(k=>{const r=H[k];[r[i],r[j]]=[r[j],r[i]]})}
-  dirty.h=1;redraw();return}
  const pk=e.target.closest(".pick");if(pk)openPicker(pk.dataset.id)});
-document.addEventListener("input",e=>{const t=e.target,c=t.closest(".hs");if(!c)return;const i=+c.dataset.i;
- if(t.classList.contains("hw"))H.words[i]=t.value;else if(t.classList.contains("ht"))H.taglines[i]=t.value;else return;
- dirty.h=1;updatePend()});
-$("#btnAddSlide").onclick=()=>openPicker("hnew");
 $("#btnAll").onclick=()=>$$("#galGrid .sel").forEach(c=>c.checked=true);
 $("#btnBulk").onclick=()=>{const c=$("#bulk").value,ids=$$("#galGrid .sel:checked").map(x=>+x.closest(".it").dataset.i);if(!ids.length){return}
  ids.forEach(i=>{if(G[i].cat!==c){G[i].cat=c;G[i].service=TYPES[c][0]}});dirty.g=1;redraw()};
@@ -172,7 +156,7 @@ function openPicker(id){const dl=$("#dList"),seen=new Set(),groups={"Gallery":[]
  [...S.list.map(x=>x.path),...files.keys()].forEach(p=>{if(seen.has(p)||!IMG.test(p)||p.indexOf("assets/images/")!==0||p.indexOf("/portfolio/")>-1)return;seen.add(p);
   groups[p.indexOf("/gallery/")>-1?"Gallery":p.indexOf("/hero/")>-1?"Homepage":p.indexOf("/services/")>-1?"Services":"Other"].push(p)});
  dl.innerHTML=Object.keys(groups).filter(g=>groups[g].length).map(g=>`<h3 style="margin:16px 0 8px">${g}</h3><div class="pk">${groups[g].map(p=>`<button data-p="${esc(p)}" title="${esc(p.split("/").pop())}"><img loading="lazy" src="${thumb(p)}" alt=""></button>`).join("")}</div>`).join("");
- const hero=id[0]==="h";pickCb=async p=>{if(hero){const pre="assets/images/hero/",v=p.indexOf(pre)===0&&p.indexOf("/",pre.length)<0?p.slice(pre.length):p;if(id==="hnew"){H.images.push(v);H.words.push("");H.taglines.push("")}else H.images[+id.slice(1)]=v;dirty.h=1}else{W.cats[id.slice(1)].bg=p;dirty.w=1}$("#dlg").close();redraw();if(id==="hnew"){const l=$("#heroSlots").lastElementChild;l.scrollIntoView({block:"center"});l.querySelector(".hw").focus()}};
+ const hero=id[0]==="h";pickCb=async p=>{if(hero){const i=+id.slice(1),pre="assets/images/hero/";H.images[i]=p.indexOf(pre)===0&&p.indexOf("/",pre.length)<0?p.slice(pre.length):p;dirty.h=1}else{W.cats[id.slice(1)].bg=p;dirty.w=1}$("#dlg").close();redraw()};
  pickCb.kind=hero?"hero":"work";pickCb.dir=hero?"assets/images/hero/":"assets/images/work/";$("#dMsg").textContent="";$("#dlg").showModal()}
 $("#dList").onclick=e=>{const b=e.target.closest("button[data-p]");if(b)pickCb(b.dataset.p)};
 $("#dClose").onclick=()=>$("#dlg").close();
@@ -192,8 +176,7 @@ try{const s=JSON.parse(localStorage.getItem("fmd_adm")||"null");if(s){$("#repo")
 /* publish */
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
 $("#btnPub").onclick=async()=>{const m=$("#pMsg"),btn=$("#btnPub");m.className="msg";btn.disabled=true;
- try{const bad=H.images.findIndex((f,i)=>!f||!(H.words[i]||"").trim());if(bad>-1)throw new Error("Slide "+(bad+1)+" needs a big word. Type one, or remove that slide.");H.words=H.words.map(w=>w.trim());H.taglines=H.taglines.map(w=>w.trim());
-  m.textContent="Checking the repository…";const s=await snapshot();
+ try{m.textContent="Checking the repository…";const s=await snapshot();
   for(const p of P3){const e=s.list.find(x=>x.path===p);if(!e||e.sha!==S.sha[p])throw new Error("Site settings changed on GitHub since you loaded this page. Reload the page and repeat your changes.")}
   const tree=[],used=new Set();
   const add=async(path,content,enc)=>{const b=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content,encoding:enc})});tree.push({path,mode:"100644",type:"blob",sha:b.sha})};
@@ -202,7 +185,7 @@ $("#btnPub").onclick=async()=>{const m=$("#pMsg"),btn=$("#btnPub");m.className="
   for(const p of up){m.textContent=`Uploading image ${++n} of ${up.length}…`;await add(p,await b64(files.get(p).blob),"base64")}
   m.textContent="Saving settings…";
   if(dirty.g){const imgs=G.map(x=>{const o=Object.assign({},x);return{src:o.src,title:o.title,cat:o.cat,service:o.service,w:o.w,h:o.h,...(o.date?{date:o.date}:{})}});await add("gallery.json",JSON.stringify({images:imgs},null,2)+"\n","utf-8")}
-  if(dirty.h)await add("js/hero-config.js","/* Homepage slider. Pictures are chosen in /admin-tool/ (slides, words and lines are edited in /admin-tool/ > Homepage slides). */\nwindow.HERO_CONFIG = "+JSON.stringify(H,null,2)+";\n","utf-8");
+  if(dirty.h)await add("js/hero-config.js","/* Homepage slider. Pictures are chosen in /admin-tool/ (words and taglines can be edited here). */\nwindow.HERO_CONFIG = "+JSON.stringify(H,null,2)+";\n","utf-8");
   if(dirty.w)await add("js/work-config.js","/* Our Work panels. Panel pictures and each design's category are set in /admin-tool/. \"assign\" is only a fallback for designs without a category. */\nwindow.WORK_CONFIG = "+JSON.stringify(W,null,2)+";\n","utf-8");
   const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:s.tree,tree})}),
    c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Admin tool: update designs and site pictures",tree:t.sha,parents:[s.head]})});
