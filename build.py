@@ -14,11 +14,12 @@ SERVICES=[("flyers","Flyers","Promotional graphics designed to communicate your 
 S='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 IC={"ig":f'<svg viewBox="0 0 24 24" {S}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
 "fb":f'<svg viewBox="0 0 24 24" {S}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+"x":f'<svg viewBox="0 0 24 24" {S}><path d="M4 4l16 16M20 4L4 20"/></svg>',
 "tt":f'<svg viewBox="0 0 24 24" {S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.5"/></svg>',
 "yt":f'<svg viewBox="0 0 24 24" {S}><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
 "wa":f'<svg viewBox="0 0 24 24" {S}><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3 2.5 5.5 6 6.5l1.3-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>',
 "ml":f'<svg viewBox="0 0 24 24" {S}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'}
-SOC=[("ig","Instagram","https://www.instagram.com/salasia769/"),("fb","Facebook","https://www.facebook.com/share/1G5sG8GXUS/"),("tt","TikTok","https://www.tiktok.com/@thee_flexor"),("yt","YouTube","https://youtube.com/@flexmedia_ke"),("wa","WhatsApp","https://wa.me/254724660864")]
+SOC=[("ig","Instagram","https://www.instagram.com/flex_digital_media/"),("fb","Facebook","https://www.facebook.com/share/1G5sG8GXUS/"),("x","X","https://x.com/Thee_flexor"),("tt","TikTok","https://www.tiktok.com/@thee_flexor"),("yt","YouTube","https://youtube.com/@flexmedia_ke"),("wa","WhatsApp","https://wa.me/254724660864")]
 socials='<div class="socials">'+''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}">{IC[k]}</a>' for k,n,u in SOC)+'</div>'
 def head(title,desc,active,body_cls="",css_extra=""):
     nav=[("our-services.html","Our Services"),("our-work.html","Our Work"),("contact-us.html","Contact Us")]
@@ -34,7 +35,7 @@ def head(title,desc,active,body_cls="",css_extra=""):
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav" aria-label="Main">{links}</nav></header>
 '''
 def foot(extra="",js_extra=""):
-    return f'''<footer class="site-footer"><a class="brand" href="index.html" aria-label="FLEX MEDIA DESIGNS home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"></a>{socials}
+    return f'''<footer class="site-footer"><a class="brand" href="index.html" aria-label="FLEX MEDIA DESIGNS home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"><span class="brand-name">Flex Media<b>Designs</b></span></a>{socials}
 <div class="fb"><span>© <span id="yr"></span> FLEX MEDIA DESIGNS</span><span>Designed By FLEX MEDIA</span></div></footer>
 {extra}<script src="js/work-config.js"></script><script src="js/hero-config.js"></script><script src="js/site.js"></script>{js_extra}</body></html>'''
 def w(n,t): open(n,'w').write(t)
@@ -80,7 +81,8 @@ w("contact-us.html",head("Contact Us — FLEX MEDIA DESIGNS","Contact FLEX MEDIA
 <section class="section"><div class="contact"><div class="info">
 <a class="card" href="https://wa.me/254724660864" target="_blank" rel="noopener"><span class="ic">{IC['wa']}</span><div><small>WhatsApp &amp; Calls</small><b>0724 660 864</b></div></a>
 <a class="card" href="mailto:flexmediacreatives@gmail.com"><span class="ic">{IC['ml']}</span><div><small>Email</small><b>flexmediacreatives@gmail.com</b></div></a>
-<a class="card" href="https://www.instagram.com/salasia769/" target="_blank" rel="noopener"><span class="ic">{IC['ig']}</span><div><small>Instagram</small><b>@salasia769</b></div></a>
+<a class="card" href="https://www.instagram.com/flex_digital_media/" target="_blank" rel="noopener"><span class="ic">{IC['ig']}</span><div><small>Instagram</small><b>@flex_digital_media</b></div></a>
+<a class="card" href="https://x.com/Thee_flexor" target="_blank" rel="noopener"><span class="ic">{IC['x']}</span><div><small>X</small><b>@Thee_flexor</b></div></a>
 <a class="card" href="https://www.tiktok.com/@thee_flexor" target="_blank" rel="noopener"><span class="ic">{IC['tt']}</span><div><small>TikTok</small><b>@thee_flexor</b></div></a>
 <a class="card" href="https://youtube.com/@flexmedia_ke" target="_blank" rel="noopener"><span class="ic">{IC['yt']}</span><div><small>YouTube</small><b>@flexmedia_ke</b></div></a></div>
 <form class="form" id="contact-form" novalidate><div><label class="l" for="name">Your name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
