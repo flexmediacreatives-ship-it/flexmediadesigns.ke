@@ -5,18 +5,21 @@ window.HERO_CONFIG = {
     "hero-1.webp",
     "about-photo.webp",
     "hero-3.webp",
-    "img-20261117-wa0038-1-1.webp"
+    "img-20261117-wa0038-1-1.webp",
+    "assets/images/flex-media-logo.webp"
   ],
   "words": [
-    "CONCEPTUALIZE",
+    "EDIT",
     "DESIGN",
-    "CREATE",
-    "DELIVER"
+    "PRINT",
+    "DELIVER",
+    "BRAND"
   ],
   "taglines": [
-    "Every idea starts as a spark",
-    "Crafted with purpose and detail",
-    "From concept to finished piece",
-    "Ready to make your brand stand out"
+    "Raw footage turned into stories people watch",
+    "Flyers, posters and logos that get you noticed",
+    "Brochures, programs and cards that look sharp",
+    "Your event filmed, edited and handed over on time",
+    "Logos and identities people remember"
   ]
 };
