@@ -6,7 +6,7 @@ window.HERO_CONFIG = {
     "about-photo.webp",
     "hero-3.webp",
     "img-20261117-wa0038-1-1.webp",
-    "modern-reception-with-signature-logo.webp"
+    "brand-reception.webp"
   ],
   "words": [
     "EDIT",
