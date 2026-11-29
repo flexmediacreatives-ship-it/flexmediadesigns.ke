@@ -65,32 +65,3 @@ main{--ink:#261913;--muted:#6f655c}
 
 /* orange line under the header: homepage only */
 .site-header{border-bottom:3px solid var(--orange)}
-
-/* ===== Light-blue left panel (replaces the plain cream) =====
-   Soft sky-blue gradient, a white glow top-left, a faint warm-orange glow bottom-right,
-   a fine dot grid and two thin rings so the panel feels designed, not flat. */
-.hero{background:#DCEAFB}
-.hero .sheet{
- background:
-  radial-gradient(520px 380px at 8% 4%,rgba(255,255,255,.9),transparent 70%),
-  radial-gradient(460px 360px at 92% 96%,rgba(255,150,70,.10),transparent 70%),
-  radial-gradient(rgba(10,56,181,.09) 1.3px,transparent 1.6px) 0 0/22px 22px,
-  linear-gradient(160deg,#EEF5FF 0%,#D9E8FB 52%,#C6DBF6 100%);
- overflow:hidden}
-.hero .sheet::before,.hero .sheet::after{content:"";position:absolute;border-radius:50%;pointer-events:none;border:2px solid rgba(10,56,181,.10)}
-.hero .sheet::before{width:clamp(220px,28vw,420px);aspect-ratio:1;left:calc(-1 * clamp(70px,9vw,140px));bottom:-8%;}
-.hero .sheet::after{width:clamp(120px,15vw,230px);aspect-ratio:1;right:calc(var(--sl) / 2 + 2%);top:calc(var(--hh) - 30px);border-color:rgba(255,106,0,.28)}
-.hero .copy,.hero .ctrl{position:relative;z-index:1}
-
-/* colours tuned for the blue background */
-main{--muted:#44506b}
-.hero .dots i,.hero .dots i.on{background:rgba(10,40,100,.18)}
-.hero .go.line{border-color:var(--ink);background:rgba(255,255,255,.45)}
-.hero .go.line:hover{background:var(--ink);color:#fff}
-.hero .arrows button{background:rgba(255,255,255,.45)}
-.hero .arrows button:hover{background:var(--orange)}
-
-@media(max-width:900px){
- .hero .sheet::before{left:-12%;bottom:-6%}
- .hero .sheet::after{top:calc(var(--sl) + 6%);right:6%}
-}
