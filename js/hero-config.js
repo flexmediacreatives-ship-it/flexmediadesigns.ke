@@ -5,7 +5,7 @@ window.HERO_CONFIG = {
     "hero-1.webp",
     "about-photo.webp",
     "hero-3.webp",
-    "img-20261117-wa0038-1-1.webp",
+    "capture-videographer.webp",
     "brand-reception.webp"
   ],
   "words": [
