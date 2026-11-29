@@ -18,7 +18,7 @@ window.HERO_CONFIG = {
   "taglines": [
     "Raw footage turned into stories people watch",
     "Flyers, posters and logos that get you noticed",
-    "Brochures, programs and cards that look sharp",
+    "Brochures, program cards that look sharp",
     "Your event filmed, edited and handed over on time",
     "Logos and identities people remember"
   ]
