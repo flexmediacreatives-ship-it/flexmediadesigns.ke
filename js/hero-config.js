@@ -6,20 +6,23 @@ window.HERO_CONFIG = {
     "about-photo.webp",
     "hero-3.webp",
     "capture-videographer.webp",
-    "brand-reception.webp"
+    "brand-reception.webp",
+    "pink-cycle-empowerher-collection.webp"
   ],
   "words": [
     "EDIT",
     "DESIGN",
     "PRINT",
     "DELIVER",
-    "BRAND"
+    "BRAND",
+    "PACKAGING"
   ],
   "taglines": [
     "Raw footage turned into stories people watch",
     "Flyers, posters and logos that get you noticed",
     "Brochures, program cards that look sharp",
     "Your event filmed, edited and handed over on time",
-    "Logos and identities people remember"
+    "Logos and identities people remember",
+    "Packaging that sells before it is even opened"
   ]
 };
