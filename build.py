@@ -31,16 +31,16 @@ def head(title,desc,active,body_cls="",css_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Montserrat:wght@300;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">{css_extra}</head><body{body_cls}>
-<header class="site-header"><a class="brand" href="index.html" aria-label="FLEX MEDIA DESIGNS home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"><span class="brand-name">Flex Media<b>Designs</b></span></a>
+<header class="site-header"><a class="brand" href="index.html" aria-label="Flex Media Designs home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"><span class="brand-name">Flex Media<b>Designs</b></span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav" aria-label="Main">{links}</nav></header>
 '''
 def foot(extra="",js_extra=""):
-    return f'''<footer class="site-footer"><a class="brand" href="index.html" aria-label="FLEX MEDIA DESIGNS home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"><span class="brand-name">Flex Media<b>Designs</b></span></a>{socials}
-<div class="fb"><span>© <span id="yr"></span> FLEX MEDIA DESIGNS</span><span>Designed By FLEX MEDIA</span></div></footer>
+    return f'''<footer class="site-footer"><a class="brand" href="index.html" aria-label="Flex Media Designs home"><img src="assets/images/flex-media-logo.webp" alt="" width="50" height="50"><span class="brand-name">Flex Media<b>Designs</b></span></a>{socials}
+<div class="fb"><span>© <span id="yr"></span> Flex Media Designs</span><span>Designed By Flex Media</span></div></footer>
 {extra}<script src="js/work-config.js"></script><script src="js/hero-config.js"></script><script src="js/site.js"></script>{js_extra}</body></html>'''
 def w(n,t): open(n,'w').write(t)
 
-w("index.html",head("FLEX MEDIA DESIGNS — Graphic Design & Media Production","Creative graphic design and media production by FLEX MEDIA DESIGNS. Flyers, posters, logos, packaging, video and photography.","index.html",css_extra='<link rel="stylesheet" href="css/home.css">')+f'''<main><section class="hero" aria-label="Welcome">
+w("index.html",head("Flex Media Designs — Graphic Design & Media Production","Creative graphic design and media production by Flex Media Designs. Flyers, posters, logos, packaging, video and photography.","index.html",css_extra='<link rel="stylesheet" href="css/home.css">')+f'''<main><section class="hero" aria-label="Welcome">
 <div class="edge"></div>
 <div class="sheet">
 <div class="copy">
@@ -58,7 +58,7 @@ w("index.html",head("FLEX MEDIA DESIGNS — Graphic Design & Media Production","
 '''+foot(js_extra='<script src="js/home.js"></script>'))
 
 cards=''.join(f'<article class="svc reveal"><div class="ph"><img loading="lazy" src="assets/images/services/{im}" alt="{n}"><span class="no">{i+1:02d}</span></div><div class="bd"><h3>{n}</h3><p>{d}</p><a class="more" href="contact-us.html?service={n.replace(" & ","%20%26%20").replace(" ","%20")}">Request this service →</a></div></article>' for i,(k,n,d,im) in enumerate(SERVICES))
-w("our-services.html",head("Our Services — FLEX MEDIA DESIGNS","Everything FLEX MEDIA DESIGNS offers: flyers, banners, posters, logos, business cards, labels, brochures, video, photography and packaging.","our-services.html")+f'''<main><section class="page-hero tight"><span class="eyebrow">What we do</span><h1>Our Services</h1><p>From a single flyer to a full brand identity, we design and produce the pieces that help your idea get seen.</p></section>
+w("our-services.html",head("Our Services — Flex Media Designs","Everything Flex Media Designs offers: flyers, banners, posters, logos, business cards, labels, brochures, video, photography and packaging.","our-services.html")+f'''<main><section class="page-hero tight"><span class="eyebrow">What we do</span><h1>Our Services</h1><p>From a single flyer to a full brand identity, we design and produce the pieces that help your idea get seen.</p></section>
 <section class="section"><div class="svc-grid">{cards}</div></section>
 <div class="cta-band reveal"><h2>Have a project in mind?</h2><a class="btn" href="contact-us.html">Start a conversation</a></div></main>
 '''+foot())
@@ -67,17 +67,17 @@ pn=[("promo","Flyers","promo"),("campaign","Campaign Flyers","campaign"),("poste
 import json
 bgs={"promo":"assets/images/services/flyers.webp","campaign":"assets/images/gallery/jombaaa.webp","posters":"assets/images/services/posters.webp","brand":"assets/images/services/packaging-designs.webp"}
 panels=''.join(f'<article class="panel"><div class="bg" style="background-image:url(\'{bgs[k]}\')"></div><h2>{t}</h2><div class="cnt" data-count="{k}">&nbsp;</div><a class="btn" href="gallery.html?cat={k}">View Gallery</a></article>' for k,t,_ in pn)
-w("our-work.html",head("Our Work — FLEX MEDIA DESIGNS","Browse the designs FLEX MEDIA DESIGNS has created for customers: flyers, campaign designs, posters, banners, logos and packaging.","our-work.html")+f'''<main><section class="panels" aria-label="Work categories">{panels}</section>
+w("our-work.html",head("Our Work — Flex Media Designs","Browse the designs Flex Media Designs has created for customers: flyers, campaign designs, posters, banners, logos and packaging.","our-work.html")+f'''<main><section class="panels" aria-label="Work categories">{panels}</section>
 <section class="work-intro reveal"><h2 class="rule">Our Work</h2><p>Every design here was made for a real customer. Explore our flyers, campaign designs, posters, banners, logos and packaging, then tell us about yours.</p><p style="margin-top:28px"><a class="btn" href="gallery.html">Browse everything</a></p></section></main>
 '''+foot())
 
-w("gallery.html",head("Gallery — FLEX MEDIA DESIGNS","Customer gallery of designs by FLEX MEDIA DESIGNS.","our-work.html")+f'''<main><section class="page-hero"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
+w("gallery.html",head("Gallery — Flex Media Designs","Customer gallery of designs by Flex Media Designs.","our-work.html")+f'''<main><section class="page-hero"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
 <section class="section"><div class="chips" role="group" aria-label="Filter designs"></div><div class="masonry" id="masonry"><p class="empty">Loading designs…</p></div></section></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Design preview"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><img alt=""><div class="t"></div><a class="ord btn" href="contact-us.html">Order a design like this</a></div>
 '''+foot())
 
 chips=''.join(f'<label><input type="checkbox" name="svc" value="{n}"><span>{n}</span></label>' for k,n,d,im in SERVICES)
-w("contact-us.html",head("Contact Us — FLEX MEDIA DESIGNS","Contact FLEX MEDIA DESIGNS. Send your project brief on WhatsApp or email and get a quote.","contact-us.html")+f'''<main><section class="page-hero"><span class="eyebrow">Let's talk</span><h1>Contact Us</h1><p>Tell us what you need. Your brief opens in WhatsApp (the fastest way to reach us) or in your email app, ready to send.</p></section>
+w("contact-us.html",head("Contact Us — Flex Media Designs","Contact Flex Media Designs. Send your project brief on WhatsApp or email and get a quote.","contact-us.html")+f'''<main><section class="page-hero"><span class="eyebrow">Let's talk</span><h1>Contact Us</h1><p>Tell us what you need. Your brief opens in WhatsApp (the fastest way to reach us) or in your email app, ready to send.</p></section>
 <section class="section"><div class="contact"><div class="info">
 <a class="card" href="https://wa.me/254724660864" target="_blank" rel="noopener"><span class="ic">{IC['wa']}</span><div><small>WhatsApp &amp; Calls</small><b>0724 660 864</b></div></a>
 <a class="card" href="mailto:flexmediacreatives@gmail.com"><span class="ic">{IC['ml']}</span><div><small>Email</small><b>flexmediacreatives@gmail.com</b></div></a>

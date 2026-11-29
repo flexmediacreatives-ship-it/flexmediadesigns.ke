@@ -1,6 +1,6 @@
-/* FLEX MEDIA DESIGNS — central settings. Edit these values before launch. */
+/* Flex Media Designs — central settings. Edit these values before launch. */
 window.FMD_CONFIG = {
-  businessName: "FLEX MEDIA DESIGNS",
+  businessName: "Flex Media Designs",
   whatsappNumber: "254724660864", // Kenya country code, no leading zero or plus
   displayPhone: "0724 660 864",
   contactEmail: "flexmediacreatives@gmail.com", // Primary business contact email

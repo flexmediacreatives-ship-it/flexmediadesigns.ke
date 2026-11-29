@@ -1,5 +1,5 @@
-/* FLEX MEDIA DESIGNS - site behaviour (nav, hero, work counts, gallery, contact) */
-window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives@gmail.com", name: "FLEX MEDIA DESIGNS" };
+/* Flex Media Designs - site behaviour (nav, hero, work counts, gallery, contact) */
+window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives@gmail.com", name: "Flex Media Designs" };
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -24,8 +24,8 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
     var show = function (n) {
       i = (n + slides.length) % slides.length;
       slides.forEach(function (s, k) { s.classList.toggle("on", k === i); }); dts.forEach(function (d, k) { d.classList.toggle("on", k === i); });
-      var w = (C.words || [])[i] || "CONCEPTUALIZE"; word.style.animation = "none"; void word.offsetWidth; word.style.animation = ""; word.textContent = w;
-      $("#cur").textContent = w; tag.innerHTML = esc((C.taglines || [])[i] || "").replace(/ (\S+ \S+)$/, "<br>$1");
+      var w = (C.words || [])[i] || ""; word.style.animation = "none"; void word.offsetWidth; word.style.animation = ""; word.textContent = w;
+      $("#cur").textContent = w; var nEl = $("#n"); if (nEl) nEl.textContent = (i + 1 < 10 ? "0" : "") + (i + 1); tag.innerHTML = esc((C.taglines || [])[i] || "").replace(/ (\S+ \S+)$/, "<br>$1");
     };
     var play = function () { clearInterval(timer); if (slides.length > 1) timer = setInterval(function () { show(i + 1); }, (C.seconds || 7) * 1000); };
     $("#prev").addEventListener("click", function () { show(i - 1); play(); }); $("#next").addEventListener("click", function () { show(i + 1); play(); });
