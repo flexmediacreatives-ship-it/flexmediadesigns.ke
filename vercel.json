@@ -1,18 +1,5 @@
 {
   "cleanUrls": false,
-  "rewrites": [
-    {
-      "source": "/portfolio",
-      "destination": "/gallery.html"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/our-work.html",
-      "destination": "/portfolio",
-      "permanent": false
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

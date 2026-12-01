@@ -71,7 +71,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
     var render = function (cat) {
       view = items.filter(function (x) { return cat === "all" || x.cat === cat; });
       $$("button", chips).forEach(function (b) { b.classList.toggle("on", b.dataset.cat === cat); });
-      var meta = W.cats[cat]; $("#gt").textContent = meta ? meta.title : "Portfolio"; $("#gs").textContent = meta ? meta.blurb : "Everything we have designed, in one place";
+      var meta = W.cats[cat]; $("#gt").textContent = meta ? meta.title : "All Designs"; $("#gs").textContent = meta ? meta.blurb : "Everything we have designed, in one place";
       host.innerHTML = view.length ? view.map(function (x, k) { return '<button class="tile" data-k="' + k + '" style="animation-delay:' + Math.min(k * 45, 600) + 'ms" aria-label="View ' + esc(x.title) + '"><img loading="lazy" src="' + x.url + '" alt="' + esc(x.title) + '"' + (x.w ? ' width="' + x.w + '" height="' + x.h + '"' : "") + '><span class="cap">' + esc(x.title) + "<em>" + esc(x.service) + "</em></span></button>"; }).join("") : '<p class="empty">No designs in this category yet.</p>';
     };
     var open = function (k) { cur = (k + view.length) % view.length; var x = view[cur]; $("img", lb).src = x.url; $("img", lb).alt = x.title; $(".t", lb).innerHTML = esc(x.title) + "<em>" + esc(x.service) + "</em>"; $(".ord", lb).href = "contact-us.html?design=" + encodeURIComponent(x.title); lb.classList.add("open"); document.body.style.overflow = "hidden"; };
@@ -82,7 +82,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
       chips.innerHTML = '<button data-cat="all">All (' + items.length + ")</button>" + Object.keys(W.cats).filter(function (c) { return counts[c]; }).map(function (c) { return '<button data-cat="' + c + '">' + esc(W.cats[c].title) + " (" + counts[c] + ")</button>"; }).join("");
       if (qcat !== "all" && !counts[qcat]) qcat = "all"; render(qcat);
     }).catch(function () { host.innerHTML = '<p class="empty">The gallery could not load. If you opened this file directly, please view the site through your live address or a local server.</p>'; });
-    chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { render(b.dataset.cat); history.replaceState(null, "", b.dataset.cat === "all" ? "portfolio" : "portfolio?cat=" + b.dataset.cat); } });
+    chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { render(b.dataset.cat); history.replaceState(null, "", b.dataset.cat === "all" ? "gallery.html" : "gallery.html?cat=" + b.dataset.cat); } });
     host.addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (t) open(+t.dataset.k); });
     $(".x", lb).addEventListener("click", close); $(".pv", lb).addEventListener("click", function () { open(cur - 1); }); $(".nx", lb).addEventListener("click", function () { open(cur + 1); });
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
