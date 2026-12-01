@@ -22,7 +22,7 @@ IC={"ig":f'<svg viewBox="0 0 24 24" {S}><rect x="3" y="3" width="18" height="18"
 SOC=[("ig","Instagram","https://www.instagram.com/flex_digital_media/"),("fb","Facebook","https://www.facebook.com/share/1G5sG8GXUS/"),("x","X","https://x.com/Thee_flexor"),("tt","TikTok","https://www.tiktok.com/@thee_flexor"),("yt","YouTube","https://youtube.com/@flexmedia_ke"),("wa","WhatsApp","https://wa.me/254724660864")]
 socials='<div class="socials">'+''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}">{IC[k]}</a>' for k,n,u in SOC)+'</div>'
 def head(title,desc,active,body_cls="",css_extra=""):
-    nav=[("our-services.html","Our Services"),("our-work.html","Our Work"),("contact-us.html","Contact Us")]
+    nav=[("our-services.html","Our Services"),("portfolio","PORTFOLIO"),("contact-us.html","Contact Us")]
     links=''.join(f'<a href="{h}"{" class=on" if h==active else ""}>{t}</a>' for h,t in nav)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061456">
@@ -47,7 +47,7 @@ w("index.html",head("Flex Media Designs — Graphic Design & Media Production","
 <div class="count" aria-hidden="true"><b id="n">01</b><span id="t">/ 04</span></div>
 <div class="word-wrap"><h1 class="word">CONCEPTUALIZE</h1></div>
 <p id="tag">Every idea starts as a spark</p>
-<div class="cta"><a class="go" href="our-services.html">Our Services</a><a class="go line" href="our-work.html">Our Work</a></div>
+<div class="cta"><a class="go" href="our-services.html">Our Services</a><a class="go line" href="portfolio">PORTFOLIO</a></div>
 </div>
 <div class="ctrl"><div class="dots" aria-hidden="true"></div>
 <div class="row"><div class="arrows"><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" {S}><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24" {S}><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -71,7 +71,7 @@ w("our-work.html",head("Our Work — Flex Media Designs","Browse the designs Fle
 <section class="work-intro reveal"><h2 class="rule">Our Work</h2><p>Every design here was made for a real customer. Explore our flyers, campaign designs, posters, banners, logos and packaging, then tell us about yours.</p><p style="margin-top:28px"><a class="btn" href="gallery.html">Browse everything</a></p></section></main>
 '''+foot())
 
-w("gallery.html",head("Gallery — Flex Media Designs","Customer gallery of designs by Flex Media Designs.","our-work.html")+f'''<main><section class="page-hero"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
+w("gallery.html",head("Portfolio — Flex Media Designs","Browse the full portfolio of designs by Flex Media Designs: flyers, posters, banners, logos and packaging.","portfolio")+f'''<main><section class="page-hero"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
 <section class="section"><div class="chips" role="group" aria-label="Filter designs"></div><div class="masonry" id="masonry"><p class="empty">Loading designs…</p></div></section></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Design preview"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><img alt=""><div class="t"></div><a class="ord btn" href="contact-us.html">Order a design like this</a></div>
 '''+foot())
