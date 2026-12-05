@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const fallback = window.FMD_CONFIG || {
-    businessName: 'Flex Media Designs',
+    businessName: 'FLEX MEDIA DESIGNS',
     contactEmail: 'flexmediacreatives@gmail.com',
     whatsappNumber: '254724660864',
     displayPhone: '0724 660 864'
@@ -18,7 +18,7 @@
       link.setAttribute('href', `https://wa.me/${phone}`);
     });
     document.querySelectorAll('[data-business-name]').forEach((node) => {
-      node.textContent = settings.businessName || fallback.businessName || 'Flex Media Designs';
+      node.textContent = settings.businessName || fallback.businessName || 'FLEX MEDIA DESIGNS';
     });
     document.querySelectorAll('[data-contact-intro]').forEach((node) => {
       node.textContent = settings.contactIntro || 'For the most reliable contact route, start your inquiry directly on WhatsApp.';

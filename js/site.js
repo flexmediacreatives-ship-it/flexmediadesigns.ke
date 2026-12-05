@@ -1,5 +1,5 @@
-/* Flex Media Designs - site behaviour (nav, hero, work counts, gallery, contact) */
-window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives@gmail.com", name: "Flex Media Designs" };
+/* FLEX MEDIA DESIGNS - site behaviour (nav, hero, work counts, gallery, contact) */
+window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives@gmail.com", name: "FLEX MEDIA DESIGNS" };
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -10,10 +10,6 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
   var onScroll = function () { hd.classList.toggle("scrolled", window.scrollY > 40); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
   burger && burger.addEventListener("click", function () { var o = document.body.classList.toggle("menu-open"); burger.setAttribute("aria-expanded", o); });
   $$(".nav a").forEach(function (a) { a.addEventListener("click", function () { document.body.classList.remove("menu-open"); }); });
-  /* close the dropdown by tapping outside it or pressing Escape */
-  function closeMenu() { document.body.classList.remove("menu-open"); if (burger) burger.setAttribute("aria-expanded", "false"); }
-  document.addEventListener("click", function (e) { if (document.body.classList.contains("menu-open") && !e.target.closest(".site-header")) closeMenu(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   /* reveal */
   if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .12 }); $$(".reveal").forEach(function (el) { io.observe(el); }); }

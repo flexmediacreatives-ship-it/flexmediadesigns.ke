@@ -1,4 +1,4 @@
-# Flex Media Designs — easy website editor and email setup
+# FLEX MEDIA DESIGNS — easy website editor and email setup
 
 ## Primary email
 The business contact email is set to **flexmediacreatives@gmail.com** in `js/config.js` and `site-settings.json`. The contact page and email links now use that address. The website's contact/inquiry forms currently open WhatsApp; they do **not** send an email automatically.

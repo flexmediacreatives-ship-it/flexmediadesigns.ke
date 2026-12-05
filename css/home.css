@@ -1,4 +1,4 @@
-/* Flex Media Designs - homepage design. Loads after site.css; only index.html uses it.
+/* FLEX MEDIA DESIGNS - homepage design. Loads after site.css; only index.html uses it.
    The slider still runs from js/hero-config.js (pictures, words, taglines, seconds). */
 .hero{--pw:54vw;--sl:clamp(70px,10vw,170px);--hh:94px;min-height:560px;background:var(--cream)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

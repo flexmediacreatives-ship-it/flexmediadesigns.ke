@@ -1,4 +1,4 @@
-# Flex Media Designs website (redesign)
+# FLEX MEDIA DESIGNS website (redesign)
 
 Plain HTML, CSS and JavaScript. No build step, no install. Upload the folder contents to GitHub and deploy (Vercel / GitHub Pages / Netlify).
 

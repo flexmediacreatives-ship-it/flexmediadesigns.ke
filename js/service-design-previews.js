@@ -1,4 +1,4 @@
-/* Flex Media Designs — service design image previews
+/* FLEX MEDIA DESIGNS — service design image previews
    Upload your own images to assets/images/services/ using the filenames below.
    This script adds blurred card backgrounds and a clear click-to-preview modal.
 */
@@ -172,7 +172,7 @@
     const imageUrl = new URL(`assets/images/services/${service.file}`, document.baseURI).href;
     previouslyFocused = document.activeElement;
     modalImage.src = imageUrl;
-    modalImage.alt = `${service.label} design by Flex Media Designs`;
+    modalImage.alt = `${service.label} design by FLEX MEDIA DESIGNS`;
     caption.textContent = service.label;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
