@@ -46,7 +46,7 @@ w("index.html",head("FLEX MEDIA DESIGNS — Graphic Design & Media Production","
 <div class="count" aria-hidden="true"><b id="n">01</b><span id="t">/ 04</span></div>
 <div class="word-wrap"><h1 class="word">CONCEPTUALIZE</h1></div>
 <p id="tag">Every idea starts as a spark</p>
-<div class="cta"><a class="go" href="our-services.html">Our Services</a><a class="go line" href="our-work.html">Our Work</a></div>
+<div class="cta"><a class="go" href="our-services.html">Our Services</a><a class="go line" href="gallery.html">PORTFOLIO</a></div>
 </div>
 <div class="ctrl"><div class="dots" aria-hidden="true"></div>
 <div class="row"><div class="arrows"><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" {S}><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24" {S}><path d="M9 5l7 7-7 7"/></svg></button></div>
