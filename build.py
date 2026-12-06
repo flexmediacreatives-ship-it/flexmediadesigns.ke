@@ -17,8 +17,9 @@ IC={"ig":f'<svg viewBox="0 0 24 24" {S}><rect x="3" y="3" width="18" height="18"
 "tt":f'<svg viewBox="0 0 24 24" {S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.5"/></svg>',
 "yt":f'<svg viewBox="0 0 24 24" {S}><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
 "wa":f'<svg viewBox="0 0 24 24" {S}><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3 2.5 5.5 6 6.5l1.3-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>',
+"x":f'<svg viewBox="0 0 24 24" {S}><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor" stroke="none"/></svg>',
 "ml":f'<svg viewBox="0 0 24 24" {S}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'}
-SOC=[("ig","Instagram","https://www.instagram.com/salasia769/"),("fb","Facebook","https://www.facebook.com/share/1G5sG8GXUS/"),("tt","TikTok","https://www.tiktok.com/@thee_flexor"),("yt","YouTube","https://youtube.com/@flexmedia_ke"),("wa","WhatsApp","https://wa.me/254724660864")]
+SOC=[("ig","Instagram","https://www.instagram.com/flex_digital_media/"),("fb","Facebook","https://www.facebook.com/share/1G5sG8GXUS/"),("x","X","https://x.com/Thee_flexor"),("tt","TikTok","https://www.tiktok.com/@thee_flexor?is_from_webapp=1&sender_device=pc"),("yt","YouTube","https://youtube.com/@flexmedia_ke?si=Jm4KOQaIP2BrgH_B"),("wa","WhatsApp","https://wa.me/254724660864"),("ml","Email","mailto:flexmediacreatives@gmail.com")]
 socials='<div class="socials">'+''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}">{IC[k]}</a>' for k,n,u in SOC)+'</div>'
 def head(title,desc,active,body_cls="",css_extra=""):
     nav=[("our-services.html","Our Services"),("our-work.html","Our Work"),("contact-us.html","Contact Us")]
@@ -85,7 +86,7 @@ w("contact-us.html",head("Contact Us — FLEX MEDIA DESIGNS","Contact FLEX MEDIA
 <section class="section"><div class="contact"><div class="info">
 <a class="card" href="https://wa.me/254724660864" target="_blank" rel="noopener"><span class="ic">{IC['wa']}</span><div><small>WhatsApp &amp; Calls</small><b>0724 660 864</b></div></a>
 <a class="card" href="mailto:flexmediacreatives@gmail.com"><span class="ic">{IC['ml']}</span><div><small>Email</small><b>flexmediacreatives@gmail.com</b></div></a>
-<a class="card" href="https://www.instagram.com/salasia769/" target="_blank" rel="noopener"><span class="ic">{IC['ig']}</span><div><small>Instagram</small><b>@salasia769</b></div></a>
+<a class="card" href="https://www.instagram.com/flex_digital_media/" target="_blank" rel="noopener"><span class="ic">{IC['ig']}</span><div><small>Instagram</small><b>@flex_digital_media</b></div></a>
 <a class="card" href="https://www.tiktok.com/@thee_flexor" target="_blank" rel="noopener"><span class="ic">{IC['tt']}</span><div><small>TikTok</small><b>@thee_flexor</b></div></a>
 <a class="card" href="https://youtube.com/@flexmedia_ke" target="_blank" rel="noopener"><span class="ic">{IC['yt']}</span><div><small>YouTube</small><b>@flexmedia_ke</b></div></a></div>
 <form class="form" id="contact-form" novalidate><div><label class="l" for="name">Your name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
