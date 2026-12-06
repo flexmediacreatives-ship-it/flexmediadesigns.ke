@@ -75,6 +75,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
 
     /* order pop-up: opens over the preview; outside click, X, Esc and the phone Back button all close it */
     var om = $("#order-modal"), of = $("#order-form"), ost = $("#o-status"), olast = null;
+    if (om && of) {
     var omShow = function () { om.classList.add("open"); history.pushState({ fmdOrder: 1 }, ""); };
     var omHide = function () { om.classList.remove("open"); };
     var omClose = function () { if (history.state && history.state.fmdOrder) history.back(); else omHide(); };
@@ -96,6 +97,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
     };
     of.addEventListener("submit", function (e) { e.preventDefault(); var m = obuild(); if (m) { window.open("https://wa.me/" + FMD_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m), "_blank", "noopener"); ost.textContent = "Opening WhatsApp. Please press Send there to reach us."; } });
     $("#o-mail").addEventListener("click", function () { var m = obuild(); if (m) location.href = "mailto:" + FMD_CONFIG.email + "?subject=" + encodeURIComponent("Quote request - " + of.elements.name.value.trim()) + "&body=" + encodeURIComponent(m); });
+    }
     load().then(function (d) {
       items = d.reverse(); // newest uploads first
       var counts = {}; items.forEach(function (x) { counts[x.cat] = (counts[x.cat] || 0) + 1; });
@@ -106,7 +108,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
     host.addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (t) open(+t.dataset.k); });
     $(".x", lb).addEventListener("click", close); $(".pv", lb).addEventListener("click", function () { open(cur - 1); }); $(".nx", lb).addEventListener("click", function () { open(cur + 1); });
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
-    document.addEventListener("keydown", function (e) { if (!lb.classList.contains("open") || om.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") open(cur - 1); if (e.key === "ArrowRight") open(cur + 1); });
+    document.addEventListener("keydown", function (e) { if (!lb.classList.contains("open") || (om && om.classList.contains("open"))) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") open(cur - 1); if (e.key === "ArrowRight") open(cur + 1); });
   }
 
   /* contact form */
