@@ -70,7 +70,7 @@ w("our-work.html",head("Our Work — FLEX MEDIA DESIGNS","Browse the designs FLE
 <section class="work-intro reveal"><h2 class="rule">Our Work</h2><p>Every design here was made for a real customer. Explore our flyers, campaign designs, posters, banners, logos and packaging, then tell us about yours.</p><p style="margin-top:28px"><a class="btn" href="gallery.html">Browse everything</a></p></section></main>
 '''+foot())
 
-w("gallery.html",head("Gallery — FLEX MEDIA DESIGNS","Customer gallery of designs by FLEX MEDIA DESIGNS.","our-work.html")+f'''<main><section class="page-hero"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
+w("gallery.html",head("Gallery — FLEX MEDIA DESIGNS","Customer gallery of designs by FLEX MEDIA DESIGNS.","our-work.html")+f'''<main><section class="page-hero tight"><span class="eyebrow">Customer gallery</span><h1 id="gt">All Designs</h1><p id="gs">Everything we have designed, in one place</p></section>
 <section class="section"><div class="chips" role="group" aria-label="Filter designs"></div><div class="masonry" id="masonry"><p class="empty">Loading designs…</p></div></section></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Design preview"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><img alt=""><div class="t"></div><a class="ord btn" href="contact-us.html">Order a design like this</a></div>
 '''+foot())
