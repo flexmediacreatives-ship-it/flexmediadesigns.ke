@@ -5,6 +5,9 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
+  var fmtD = function (v) { var d = new Date(v + "T00:00:00"); return isNaN(d) ? v : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
+  $$("input[type=date]").forEach(function (i) { i.min = new Date().toISOString().slice(0, 10); });
+
   /* header */
   var hd = $(".site-header"), burger = $(".burger");
   var onScroll = function () { hd.classList.toggle("scrolled", window.scrollY > 40); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
@@ -100,8 +103,21 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
       var meta = W.cats[cat]; $("#gt").textContent = meta ? meta.title : "All Designs"; $("#gs").textContent = meta ? meta.blurb : "Everything we have designed, in one place";
       host.innerHTML = view.length ? view.map(function (x, k) { return '<button class="tile" data-k="' + k + '" style="animation-delay:' + Math.min(k * 45, 600) + 'ms" aria-label="View ' + esc(x.title) + '"><img loading="lazy" src="' + x.url + '" alt="' + esc(x.title) + '"' + (x.w ? ' width="' + x.w + '" height="' + x.h + '"' : "") + '><span class="cap">' + esc(x.title) + "<em>" + esc(x.service) + "</em></span></button>"; }).join("") : '<p class="empty">No designs in this category yet.</p>';
     };
-    var open = function (k) { cur = (k + view.length) % view.length; var x = view[cur]; $("img", lb).src = x.url; $("img", lb).alt = x.title; $(".t", lb).innerHTML = esc(x.title) + "<em>" + esc(x.service) + "</em>"; $(".ord", lb).href = "contact-us.html?design=" + encodeURIComponent(x.title); lb.classList.add("open"); document.body.style.overflow = "hidden"; };
-    var close = function () { lb.classList.remove("open"); document.body.style.overflow = ""; };
+    var idOf = function (x) { return x.src.replace(/\.[^.]+$/, "").replace(/[^a-z0-9]+/gi, "-").toLowerCase(); };
+    var toast = $(".toast", lb), tt = null, say = function (m) { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 2200); };
+    var copyText = function (s) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+      return new Promise(function (res, rej) { var a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } a.remove(); });
+    };
+    $(".sh", lb).addEventListener("click", function () {
+      var x = view[cur], link = location.origin + location.pathname + "#design-" + idOf(x);
+      if (navigator.share) { navigator.share({ title: x.title, text: x.title + " | Flex Media Designs", url: link }).catch(function (e) { if (!e || e.name !== "AbortError") copyText(link).then(function () { say("Link copied"); }); }); return; }
+      copyText(link).then(function () { say("Link copied"); }, function () { window.prompt("Copy this link:", link); });
+    });
+    var open = function (k) { cur = (k + view.length) % view.length; var x = view[cur]; $("img", lb).src = x.url; $("img", lb).alt = x.title; $(".t", lb).innerHTML = esc(x.title) + "<em>" + esc(x.service) + "</em>"; $(".ord", lb).href = "contact-us.html?design=" + encodeURIComponent(x.title); var dlb = $(".dl", lb); dlb.href = x.url; dlb.setAttribute("download", decodeURIComponent(x.url.split("/").pop()));
+      try { history.replaceState(null, "", "#design-" + idOf(x)); } catch (e) {}
+      lb.classList.add("open"); document.body.style.overflow = "hidden"; };
+    var close = function () { lb.classList.remove("open"); document.body.style.overflow = ""; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} };
 
     /* order pop-up: opens over the preview; outside click, X, Esc and the phone Back button all close it */
     var om = $("#order-modal"), of = $("#order-form"), ost = $("#o-status"), olast = null;
@@ -123,7 +139,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
       if (!f.name.value.trim() || !f.message.value.trim()) { ost.textContent = "Please add your name and a short project brief."; return null; }
       if (!svcs.length) { ost.textContent = "Please choose at least one service."; return null; }
       ost.textContent = "";
-      return ["Hello " + FMD_CONFIG.name + ",", "", "I would like to request a quote.", "", "Name: " + f.name.value.trim(), "Services: " + svcs.join(", "), f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : "", f.email.value.trim() ? "Email: " + f.email.value.trim() : "", "", "Project brief:", f.message.value.trim()].filter(function (l, k, a) { return l !== "" || a[k - 1] !== ""; }).join("\n");
+      return ["Hello " + FMD_CONFIG.name + ",", "", "I would like to request a quote.", "", "Name: " + f.name.value.trim(), "Services: " + svcs.join(", "), f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : "", f.email.value.trim() ? "Email: " + f.email.value.trim() : "", f.deadline.value ? "Preferred deadline: " + fmtD(f.deadline.value) : "", f.budget.value.trim() ? "Estimated budget: " + f.budget.value.trim() : "", "", "Project brief:", f.message.value.trim()].filter(function (l, k, a) { return l !== "" || a[k - 1] !== ""; }).join("\n");
     };
     of.addEventListener("submit", function (e) { e.preventDefault(); var m = obuild(); if (m) { window.open("https://wa.me/" + FMD_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m), "_blank", "noopener"); ost.textContent = "Opening WhatsApp. Please press Send there to reach us."; } });
     $("#o-mail").addEventListener("click", function () { var m = obuild(); if (m) location.href = "mailto:" + FMD_CONFIG.email + "?subject=" + encodeURIComponent("Quote request - " + of.elements.name.value.trim()) + "&body=" + encodeURIComponent(m); });
@@ -133,6 +149,10 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
       var counts = {}; items.forEach(function (x) { counts[x.cat] = (counts[x.cat] || 0) + 1; });
       chips.innerHTML = '<button data-cat="all">All (' + items.length + ")</button>" + Object.keys(W.cats).filter(function (c) { return counts[c]; }).map(function (c) { return '<button data-cat="' + c + '">' + esc(W.cats[c].title) + " (" + counts[c] + ")</button>"; }).join("");
       if (qcat !== "all" && !counts[qcat]) qcat = "all"; render(qcat);
+      var hm = /^#design-(.+)$/.exec(location.hash || "");/* shared link opens that design */
+      if (hm) { var want = decodeURIComponent(hm[1]), at = -1; view.forEach(function (x, k) { if (idOf(x) === want) at = k; });
+        if (at < 0) { render("all"); view.forEach(function (x, k) { if (idOf(x) === want) at = k; }); }
+        if (at >= 0) open(at); }
     }).catch(function () { host.innerHTML = '<p class="empty">The gallery could not load. If you opened this file directly, please view the site through your live address or a local server.</p>'; });
     chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { render(b.dataset.cat); history.replaceState(null, "", b.dataset.cat === "all" ? "gallery.html" : "gallery.html?cat=" + b.dataset.cat); } });
     host.addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (t) open(+t.dataset.k); });
@@ -153,7 +173,7 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
       if (!f.name.value.trim() || !f.message.value.trim()) { st.textContent = "Please add your name and a short project brief."; return null; }
       if (!svcs.length) { st.textContent = "Please choose at least one service."; return null; }
       st.textContent = "";
-      return ["Hello " + FMD_CONFIG.name + ",", "", "I would like to request a quote.", "", "Name: " + f.name.value.trim(), "Services: " + svcs.join(", "), f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : "", f.email.value.trim() ? "Email: " + f.email.value.trim() : "", "", "Project brief:", f.message.value.trim()].filter(function (l, k, a) { return l !== "" || a[k - 1] !== ""; }).join("\n");
+      return ["Hello " + FMD_CONFIG.name + ",", "", "I would like to request a quote.", "", "Name: " + f.name.value.trim(), "Services: " + svcs.join(", "), f.phone.value.trim() ? "Phone: " + f.phone.value.trim() : "", f.email.value.trim() ? "Email: " + f.email.value.trim() : "", f.deadline.value ? "Preferred deadline: " + fmtD(f.deadline.value) : "", f.budget.value.trim() ? "Estimated budget: " + f.budget.value.trim() : "", "", "Project brief:", f.message.value.trim()].filter(function (l, k, a) { return l !== "" || a[k - 1] !== ""; }).join("\n");
     };
     form.addEventListener("submit", function (e) { e.preventDefault(); var m = build(); if (m) { window.open("https://wa.me/" + FMD_CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m), "_blank", "noopener"); st.textContent = "Opening WhatsApp. Please press Send there to reach us."; } });
     $("#mail").addEventListener("click", function () { var m = build(); if (m) location.href = "mailto:" + FMD_CONFIG.email + "?subject=" + encodeURIComponent("Quote request - " + form.elements.name.value.trim()) + "&body=" + encodeURIComponent(m); });
