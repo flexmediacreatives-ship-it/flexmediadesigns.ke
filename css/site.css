@@ -121,7 +121,7 @@ main .card{border:2px solid var(--blue);border-radius:16px}main .card .ic{border
 main .page-hero:has(+ .section .cwrap){padding-bottom:30px}main .section:has(.cwrap){padding-top:24px}
 .lb{background:rgba(0,8,40,.96)}.lb .t{color:#fff}.lb .t em{color:var(--orange-lt)}.lb .ord{color:var(--navy)}
 @media(max-width:900px){
- .burger{display:block}.nav{position:fixed;inset:0;background:var(--soft);flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;visibility:hidden;transition:.35s;z-index:90}.nav a{font-size:18px}.menu-open .nav{opacity:1;visibility:visible}
+ .burger{display:block}
  .panels{flex-direction:column;height:auto;max-height:none}.panel,.panel:first-child,.panel:last-child{width:100%;margin:0;height:470px;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),0 100%);padding:0 24px 44px}.panel:last-child{clip-path:none;height:450px}.panel+.panel{margin-top:-28px;padding-top:28px;clip-path:polygon(0 28px,100% 0,100% calc(100% - 28px),0 100%)}.panel:last-child{clip-path:polygon(0 28px,100% 0,100% 100%,0 100%)}
  .panel::after{height:150px}
  .panel:not(:last-child)::before{clip-path:polygon(0 calc(100% - 8px),100% calc(100% - 36px),100% calc(100% - 28px),0 100%)}
@@ -140,3 +140,27 @@ main .page-hero:has(+ .section .cwrap){padding-bottom:30px}main .section:has(.cw
 
 /* 7 social icons (same set as the news site): tighten on phones so they never overflow */
 @media(max-width:640px){.socials{gap:4px}.socials a{width:30px;height:30px}.socials svg{width:18px;height:18px}.hero .socials{padding:6px 10px;max-width:calc(100% - 2*var(--pad))}.site-footer .socials{flex-wrap:wrap;justify-content:center}}
+
+/* ===== Mobile menu: slide-in panel (professional behaviour) =====
+   Opens from the right, dims the page, locks scrolling, closes with Escape / tap outside / link tap / resize. */
+.nav-foot,.nav-scrim{display:none}
+@media(max-width:900px){
+ .site-header{-webkit-backdrop-filter:none;backdrop-filter:none}/* a blurred header would trap the fixed panel inside the header strip */
+ .burger{-webkit-tap-highlight-color:transparent;border-radius:50%;transition:background .25s}.burger:hover,.menu-open .burger{background:rgba(255,106,0,.1)}
+ .nav-scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(6,20,86,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+ .menu-open .nav-scrim{opacity:1;visibility:visible}
+ html.menu-lock,html.menu-lock body{overflow:hidden}
+ .nav{position:fixed;top:0;right:0;bottom:0;left:auto;inset-inline-start:auto;width:min(86vw,380px);height:100vh;height:100dvh;background:var(--soft);border-left:4px solid var(--orange);box-shadow:-24px 0 60px rgba(6,20,86,.28);
+  flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:96px 28px 28px;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateX(104%);visibility:hidden;opacity:1;transition:transform .42s cubic-bezier(.22,.8,.2,1),visibility 0s linear .42s;z-index:90}
+ .menu-open .nav{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.22,.8,.2,1),visibility 0s}
+ .nav>a{font:800 15px/1.2 var(--font);letter-spacing:.2em;padding:20px 4px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateX(18px);transition:opacity .35s ease,transform .35s ease,color .2s}
+ .nav>a::after{position:static;width:auto;height:auto;background:none;content:"\203A";font-size:22px;font-weight:600;letter-spacing:0;color:var(--orange);transition:transform .25s}
+ .nav>a:hover::after,.nav>a.on::after{width:auto;transform:translateX(4px)}
+ .nav>a.on{color:var(--orange)}
+ .menu-open .nav>a{opacity:1;transform:none}
+ .menu-open .nav>a:nth-child(1){transition-delay:.12s}.menu-open .nav>a:nth-child(2){transition-delay:.18s}.menu-open .nav>a:nth-child(3){transition-delay:.24s}.menu-open .nav>a:nth-child(4){transition-delay:.30s}
+ .nav-foot{display:block;margin-top:auto;padding-top:28px;text-align:center;opacity:0;transition:opacity .4s ease .3s}.menu-open .nav-foot{opacity:1}
+ .nav-foot small{display:block;font:800 10px/1 var(--font);letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+ .nav-foot .socials{justify-content:center;flex-wrap:wrap}
+}
