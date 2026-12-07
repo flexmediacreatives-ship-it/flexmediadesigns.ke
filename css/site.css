@@ -190,3 +190,10 @@ main .form input[type=date]:focus,.om .form input[type=date]:focus{border-color:
 @media(max-width:820px){.about-grid{grid-template-columns:1fr}.about-vis{margin-right:18px}}
 
 .plink{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:700}.plink:hover{color:var(--orange-dk)}.corr+.corr{margin-top:16px}
+
+/* Hero left panel: rotating blurred pictures (same look as the news site "Now & Exclusive") */
+.hero .sheet{isolation:isolate;overflow:hidden}
+.hero .sheet::after{content:"";position:absolute;inset:0;background:rgba(246,240,230,.78);z-index:-1;pointer-events:none}
+.hero-bg-slides{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.hero-bg-slide{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(8px);opacity:0;transition:opacity 1.6s ease-in-out;will-change:opacity}
+.hero-bg-slide.is-active{opacity:1}

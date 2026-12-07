@@ -65,6 +65,18 @@ window.FMD_CONFIG = { whatsappNumber: "254724660864", email: "flexmediacreatives
     show(0); play();
   }
 
+  /* hero left panel: rotating blurred pictures from hero.js (same behaviour as the news site) */
+  (function () {
+    var sheet = $(".hero .sheet"); if (!sheet) return;
+    var list = (typeof HERO_IMAGES !== "undefined" && HERO_IMAGES.length) ? HERO_IMAGES : []; if (!list.length) return;
+    var wrap = document.createElement("div"); wrap.className = "hero-bg-slides"; wrap.setAttribute("aria-hidden", "true");
+    var layers = [0, 1].map(function () { var l = document.createElement("div"); l.className = "hero-bg-slide"; wrap.appendChild(l); return l; });
+    sheet.insertBefore(wrap, sheet.firstChild); var cur = -1, front = 0;
+    var show = function (i) { var n = layers[1 - front], p = layers[front]; n.style.backgroundImage = "url(\"" + encodeURI(list[i]) + "\")"; void n.offsetWidth; n.classList.add("is-active"); p.classList.remove("is-active"); front = 1 - front; cur = i; };
+    show(0);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && list.length > 1) setInterval(function () { if (!document.hidden) show((cur + 1) % list.length); }, (typeof HERO_SECONDS !== "undefined" ? HERO_SECONDS : 10) * 1000);
+  })();
+
   /* shared gallery data */
   var W = window.WORK_CONFIG || { cats: {}, assign: {} };
   function classify(it) {

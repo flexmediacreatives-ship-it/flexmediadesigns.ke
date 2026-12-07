@@ -36,7 +36,7 @@ dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88
 <p><button id="btnConnect" class="go">Connect and load the site</button></p><div class="msg" id="cMsg"></div></section>
 
 <div id="app" hidden>
-<div class="tabs" id="tabs"><button data-t="upload" class="on">Upload designs</button><button data-t="gallery">Recategorize designs</button><button data-t="home">Homepage slides</button><button data-t="work">Our Work pictures</button></div>
+<div class="tabs" id="tabs"><button data-t="upload" class="on">Upload designs</button><button data-t="gallery">Recategorize designs</button><button data-t="home">Homepage slides</button><button data-t="bg">Left panel pictures</button><button data-t="work">Our Work pictures</button></div>
 
 <section class="card" data-p="upload"><h2>Upload new designs</h2>
 <p class="hint">Every image is converted to high-quality compressed WebP (quality 80–92%, longest side up to 2000 px) in your browser before it is sent to GitHub. Anything that cannot be converted is rejected, so only WebP ever reaches the repository.</p>
@@ -48,6 +48,9 @@ dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88
 <div class="grid" id="galGrid" style="margin-top:16px"></div></section>
 
 <section class="card" data-p="home" hidden><h2>Homepage slides</h2><p class="hint">Each slide has a picture, a big word and a short line under it. The progress bars at the bottom of the homepage follow your slides: add a slide and a bar appears, remove one and a bar goes. Keep the big word short (one word works best) and keep the picture's subject on the right, because the picture sits on the right half of the homepage.</p><div id="heroSlots"></div><p style="margin-top:14px"><button id="btnAddSlide" class="go">+ Add a slide</button></p></section>
+<section class="card" data-p="bg" hidden><h2>Homepage left panel pictures</h2><p class="hint">These pictures rotate softly, blurred, behind the words on the left side of the homepage &ndash; the same system as the Flex Digital Media news site. Use wide landscape pictures. Each one is converted to WebP (about 1920 px wide, under 200 KB) in your browser before it is sent to GitHub. They are stored in <b>assets/hero/</b> and listed in <b>hero.js</b>.</p>
+<div class="row"><div style="flex:0 0 230px"><label for="bgSec">Seconds between pictures</label><input type="number" id="bgSec" min="3" max="60" value="7"></div><div><label for="bgFiles">Add pictures</label><input type="file" id="bgFiles" accept="image/*" multiple></div></div>
+<div class="msg" id="bMsg"></div><div id="bgSlots" style="margin-top:14px"></div><div id="bgUnused"></div></section>
 <section class="card" data-p="work" hidden><h2>Our Work panels</h2><p class="hint">The background picture shown on each of the four panels on the Our Work page: Flyers, Campaign Flyers, Posters &amp; Banners, Brand &amp; Packaging.</p><div id="workSlots"></div></section>
 </div></main>
 
@@ -60,9 +63,9 @@ dialog{border:0;border-radius:10px;padding:0;width:min(980px,94vw);max-height:88
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TYPES={promo:["Flyers"],campaign:["Flyers"],posters:["Posters","Banners"],brand:["Logo Design","Packaging Designs","Label Designs","Print Layouts","Business Cards","Brochures"]};
-const LIM={gallery:[2000,600],hero:[2200,700],work:[1600,400]}; // [longest edge px, target KB]
+const LIM={gallery:[2000,600],hero:[2200,700],work:[1600,400],bg:[1920,200]}; // [longest edge px, target KB]
 const IMG=/\.webp$/i,P3=["js/hero-config.js","js/work-config.js","gallery.json"];
-let S={},G=[],H={},W={},files=new Map(),dirty={g:0,h:0,w:0},pickCb=null;
+let S={},G=[],H={},W={},B={seconds:7,images:[]},files=new Map(),dirty={g:0,h:0,w:0,b:0},pickCb=null;
 
 /* ---------- GitHub ---------- */
 async function gh(p,o={}){const r=await fetch("https://api.github.com/repos/"+S.repo+p,Object.assign({},o,{headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"}}));
@@ -76,7 +79,9 @@ async function load(){
  const [hc,wc,gj]=await Promise.all(P3.map(get));
  H=evalCfg(hc).HERO_CONFIG;H.images=H.images||[];H.words=H.words||[];H.taglines=H.taglines||[];H.images.forEach((_,i)=>{H.words[i]=H.words[i]||"";H.taglines[i]=H.taglines[i]||""});H.words.length=H.taglines.length=H.images.length;W=evalCfg(wc).WORK_CONFIG;const g=JSON.parse(gj);S.gShape=Array.isArray(g)?"arr":"obj";
  G=(g.images||g).filter(x=>x&&x.src).map(x=>{if(!x.cat||!W.cats[x.cat]){const c=guess(x);x.cat=c.cat;x.service=x.service||c.service}return x});
- files.clear();dirty={g:0,h:0,w:0};
+ const hj=s.list.find(x=>x.path==="hero.js");S.sha["hero.js"]=hj?hj.sha:"";B={seconds:7,images:[]};
+ if(hj){const t=await blobText(hj.sha);try{const r=new Function(t+";return{s:typeof HERO_SECONDS!==\"undefined\"?HERO_SECONDS:7,i:typeof HERO_IMAGES!==\"undefined\"?HERO_IMAGES:[]}")();B.seconds=+r.s||7;B.images=(r.i||[]).filter(x=>typeof x==="string"&&x)}catch(e){}}
+ files.clear();dirty={g:0,h:0,w:0,b:0};
 }
 function guess(it){const a=(W.assign||{})[it.src];if(a)return{cat:a[0],service:a[1]};const t=(it.title||it.src).toLowerCase();
  if(/vote|elect|chair|secretar|treasur|nominee|candidate|campaign/.test(t))return{cat:"campaign",service:"Flyers"};
@@ -122,16 +127,21 @@ function render(){
  $("#flt").innerHTML=`<option value="all">All designs (${G.length})</option>`+Object.keys(W.cats).map(k=>`<option value="${k}"${k===fl?" selected":""}>${esc(W.cats[k].title)} (${cnt[k]||0})</option>`).join("");
  const hp=f=>f.indexOf("/")>-1?f:"assets/images/hero/"+f;
  $("#heroSlots").innerHTML=H.images.map((f,i)=>hslot(i,thumb(hp(f)))).join("");
+ $("#bgSec").value=B.seconds;
+ $("#bgSlots").innerHTML=B.images.length?B.images.map((p,i)=>bslot(i,p)).join(""):'<p class="hint">No pictures yet, so the left panel stays plain cream. Add pictures above.</p>';
+ const un=[...new Set(S.list.map(x=>x.path))].filter(p=>p.indexOf("assets/hero/")===0&&IMG.test(p)&&B.images.indexOf(p)<0);
+ $("#bgUnused").innerHTML=un.length?`<h3 style="margin:18px 0 8px">Already in the assets/hero folder (not used)</h3><div class="pk">${un.map(p=>`<button class="buse" data-p="${esc(p)}" title="Use ${esc(p.split("/").pop())}"><img loading="lazy" src="${thumb(p)}" alt=""></button>`).join("")}</div>`:"";
  $("#workSlots").innerHTML=Object.keys(W.cats).map(k=>slot("w"+k,W.cats[k].title,thumb(W.cats[k].bg))).join("");
  updatePend()}
 function updatePend(){
- $("#pMsg").textContent="";const n=[...files.keys()].filter(p=>p.indexOf("/gallery/")>-1).length,ch=[dirty.g&&"gallery",dirty.h&&"homepage",dirty.w&&"Our Work"].filter(Boolean);
+ $("#pMsg").textContent="";const n=[...files.keys()].filter(p=>p.indexOf("/gallery/")>-1).length,ch=[dirty.g&&"gallery",dirty.h&&"homepage",dirty.w&&"Our Work",dirty.b&&"left panel"].filter(Boolean);
  $("#pend").textContent=ch.length?`Unpublished: ${ch.join(", ")}${n?` · ${n} new image${n>1?"s":""}`:""}`:"No unpublished changes";$("#btnPub").disabled=!ch.length;
 }
 const hslot=(i,src)=>{const N=H.images.length;return`<div class="slot hs" data-i="${i}"><img src="${src}" alt=""><div><h3>Slide ${i+1} of ${N}</h3>
  <label>Big word</label><input type="text" class="hw" maxlength="24" value="${esc(H.words[i]||"")}" placeholder="e.g. Conceptualize">
  <label>Line under the word</label><input type="text" class="ht" maxlength="80" value="${esc(H.taglines[i]||"")}" placeholder="e.g. Every idea starts as a spark">
  <div class="acts"><button class="ghost pick" data-id="h${i}">Change picture</button><button class="ghost hup"${i?"":" disabled"}>↑ Move up</button><button class="ghost hdn"${i<N-1?"":" disabled"}>↓ Move down</button><button class="ghost hrm del"${N>1?"":" disabled"}>Remove slide</button></div></div></div>`};
+const bslot=(i,p)=>{const N=B.images.length;return`<div class="slot bs" data-i="${i}"><img src="${thumb(p)}" alt=""><div><h3>Picture ${i+1} of ${N}</h3><p class="hint" style="margin:0 0 8px">${esc(p.split("/").pop())}</p><div class="acts"><button class="ghost bup"${i?"":" disabled"}>\u2191 Move up</button><button class="ghost bdn"${i<N-1?"":" disabled"}>\u2193 Move down</button><button class="ghost brm del">Remove</button></div></div></div>`};
 const slot=(id,t,src)=>`<div class="slot"><img src="${src}" alt=""><div><h3>${esc(t)}</h3><button class="ghost pick" data-id="${id}">Change picture</button></div></div>`;
 const redraw=()=>{const y=scrollY;render();scrollTo(0,y)};
 
@@ -150,6 +160,11 @@ document.addEventListener("click",e=>{
   if(hs.classList.contains("hrm")){if(H.images.length<2)return;if(!confirm("Remove slide "+(i+1)+(H.words[i]?" ("+H.words[i]+")":"")+"? Its progress bar will be removed too."))return;K.forEach(k=>H[k].splice(i,1))}
   else{const j=hs.classList.contains("hup")?i-1:i+1;if(j<0||j>=H.images.length)return;K.forEach(k=>{const r=H[k];[r[i],r[j]]=[r[j],r[i]]})}
   dirty.h=1;redraw();return}
+ const bs=e.target.closest(".bup,.bdn,.brm");if(bs){const i=+bs.closest(".bs").dataset.i;
+  if(bs.classList.contains("brm")){if(!confirm("Remove this picture from the left panel?"))return;B.images.splice(i,1)}
+  else{const j=bs.classList.contains("bup")?i-1:i+1;if(j<0||j>=B.images.length)return;[B.images[i],B.images[j]]=[B.images[j],B.images[i]]}
+  dirty.b=1;redraw();return}
+ const bu=e.target.closest(".buse");if(bu){B.images.push(bu.dataset.p);dirty.b=1;redraw();return}
  const pk=e.target.closest(".pick");if(pk)openPicker(pk.dataset.id)});
 document.addEventListener("input",e=>{const t=e.target,c=t.closest(".hs");if(!c)return;const i=+c.dataset.i;
  if(t.classList.contains("hw"))H.words[i]=t.value;else if(t.classList.contains("ht"))H.taglines[i]=t.value;else return;
@@ -166,6 +181,13 @@ $("#files").onchange=async e=>{const m=$("#uMsg");m.className="msg";let ok=0;
    G.push({src:p.split("/").pop(),title:ti,cat:c,service:TYPES[c][0],w:files.get(p).w,h:files.get(p).h});ok++;dirty.g=1}
   catch(er){m.className="msg er";m.textContent=f.name+": "+er.message;e.target.value="";render();return}}
  m.className="msg ok";m.textContent=ok+" image"+(ok===1?"":"s")+" converted to WebP. You can still change each design\u2019s category below, then publish.";e.target.value="";render()};
+
+$("#bgSec").onchange=e=>{const v=Math.max(3,Math.min(60,Math.round(+e.target.value)||7));B.seconds=v;e.target.value=v;dirty.b=1;updatePend()};
+$("#bgFiles").onchange=async e=>{const m=$("#bMsg");m.className="msg";let ok=0;
+ for(const f of e.target.files){m.textContent="Converting "+f.name+"\u2026";
+  try{const p=await stage(f,"bg","assets/hero/",f.name);B.images.push(p);ok++;dirty.b=1}
+  catch(er){m.className="msg er";m.textContent=f.name+": "+er.message;e.target.value="";render();return}}
+ m.className="msg ok";m.textContent=ok+" picture"+(ok===1?"":"s")+" converted to WebP and added. Press Publish to GitHub to put "+(ok===1?"it":"them")+" live.";e.target.value="";render()};
 
 /* picker */
 function openPicker(id){const dl=$("#dList"),seen=new Set(),groups={"Gallery":[],"Homepage":[],"Services":[],"Other":[]};
@@ -195,14 +217,16 @@ $("#btnPub").onclick=async()=>{const m=$("#pMsg"),btn=$("#btnPub");m.className="
  try{const bad=H.images.findIndex((f,i)=>!f||!(H.words[i]||"").trim());if(bad>-1)throw new Error("Slide "+(bad+1)+" needs a big word. Type one, or remove that slide.");H.words=H.words.map(w=>w.trim());H.taglines=H.taglines.map(w=>w.trim());
   m.textContent="Checking the repository…";const s=await snapshot();
   for(const p of P3){const e=s.list.find(x=>x.path===p);if(!e||e.sha!==S.sha[p])throw new Error("Site settings changed on GitHub since you loaded this page. Reload the page and repeat your changes.")}
+  {const e=s.list.find(x=>x.path==="hero.js");if((e?e.sha:"")!==S.sha["hero.js"])throw new Error("Site settings changed on GitHub since you loaded this page. Reload the page and repeat your changes.")}
   const tree=[],used=new Set();
   const add=async(path,content,enc)=>{const b=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content,encoding:enc})});tree.push({path,mode:"100644",type:"blob",sha:b.sha})};
-  const pics=[...G.map(x=>"assets/images/gallery/"+x.src),...H.images.map(f=>f.indexOf("/")>-1?f:"assets/images/hero/"+f),...Object.values(W.cats).map(c=>c.bg)];pics.forEach(p=>used.add(p));
+  const pics=[...G.map(x=>"assets/images/gallery/"+x.src),...H.images.map(f=>f.indexOf("/")>-1?f:"assets/images/hero/"+f),...Object.values(W.cats).map(c=>c.bg),...B.images];pics.forEach(p=>used.add(p));
   let n=0;const up=[...files.keys()].filter(p=>used.has(p));
   for(const p of up){m.textContent=`Uploading image ${++n} of ${up.length}…`;await add(p,await b64(files.get(p).blob),"base64")}
   m.textContent="Saving settings…";
   if(dirty.g){const imgs=G.map(x=>{const o=Object.assign({},x);return{src:o.src,title:o.title,cat:o.cat,service:o.service,w:o.w,h:o.h,...(o.date?{date:o.date}:{})}});await add("gallery.json",JSON.stringify({images:imgs},null,2)+"\n","utf-8")}
   if(dirty.h)await add("js/hero-config.js","/* Homepage slider. Pictures are chosen in /admin-tool/ (slides, words and lines are edited in /admin-tool/ > Homepage slides). */\nwindow.HERO_CONFIG = "+JSON.stringify(H,null,2)+";\n","utf-8");
+  if(dirty.b)await add("hero.js","/* ===== FLEX MEDIA DESIGNS: HERO LEFT-PANEL PICTURES (edit this file, or use /admin-tool/ > Left panel pictures) =====\n   Controls the rotating blurred pictures behind the words on the LEFT side of the homepage hero.\n   Same system as the Flex Digital Media news site.\n   - Upload pictures into the assets/hero/ folder, then add one line per picture below.\n   - Use wide landscape pictures, about 1920 x 1000 px, under 200 KB each.\n   - The pictures change every HERO_SECONDS seconds.\n   - To remove a picture, delete its line (or put // in front of it).\n   - Don't forget the comma at the end of each line. */\nconst HERO_SECONDS = "+B.seconds+";\nconst HERO_IMAGES = [\n"+B.images.map(p=>"  "+JSON.stringify(p)+",").join("\n")+"\n];\n","utf-8");
   if(dirty.w)await add("js/work-config.js","/* Our Work panels. Panel pictures and each design's category are set in /admin-tool/. \"assign\" is only a fallback for designs without a category. */\nwindow.WORK_CONFIG = "+JSON.stringify(W,null,2)+";\n","utf-8");
   const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:s.tree,tree})}),
    c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Admin tool: update designs and site pictures",tree:t.sha,parents:[s.head]})});
