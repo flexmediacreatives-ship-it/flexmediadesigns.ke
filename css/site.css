@@ -1,3 +1,4 @@
+@font-face{font-family:"Samsung Sans";font-style:normal;font-weight:400 900;font-display:swap;src:local("Samsung Sans Bold"),local("SamsungSans-Bold"),url("../assets/fonts/SamsungSans-Bold.woff2") format("woff2"),url("../assets/fonts/SamsungSans-Bold.ttf") format("truetype")}
 /* FLEX MEDIA DESIGNS - orange, royal blue, navy and sand theme. Colours and fonts are the variables just below. */
 :root{
 /* FLEX MEDIA brand colours (taken from the Flex Media Designs flyer), each with its shades */
@@ -6,9 +7,9 @@
 --navy:#061456;--navy-dk:#000828;--steel:#204878;
 --sand:#D2C3A6;--cream:#F6F0E6;--cream2:#EDE3D3;--soft:#FFFDF8;
 --ink:#261913;--brown:#32180F;--muted:#6f655c;--border:#E5DED4;--dark:var(--navy-dk);
---font:Montserrat,Manrope,"Segoe UI",Arial,sans-serif;--body:Manrope,"Segoe UI",Arial,sans-serif;--pad:clamp(20px,5vw,72px)}
+--font:Montserrat,Manrope,"Segoe UI",Arial,sans-serif;--body:"Samsung Sans","SamsungOne",Manrope,"Segoe UI",Arial,sans-serif;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body{font-family:var(--body);font-weight:700;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
 ::selection{background:var(--orange);color:#fff}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
