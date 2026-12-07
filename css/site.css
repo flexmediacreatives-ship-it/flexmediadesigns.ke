@@ -198,3 +198,8 @@ main .form input[type=date]:focus,.om .form input[type=date]:focus{border-color:
 .hero-bg-slides{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .hero-bg-slide{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(8px);opacity:0;transition:opacity 1.6s ease-in-out;will-change:opacity}
 .hero-bg-slide.is-active{opacity:1}
+
+/* Sticky footer: on short pages the footer sits at the very bottom of the screen; on long pages it simply follows the content */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
+body>.site-footer{margin-top:auto;flex-shrink:0}
