@@ -4,24 +4,27 @@ window.HERO_CONFIG = {
   "images": [
     "hero-1.webp",
     "about-photo.webp",
-    "hero-3.webp",
     "capture-videographer.webp",
+    "hero-3.webp",
+    "gemini-generated-image-3wwof93wwof93wwo.webp",
     "brand-reception.webp",
     "pink-cycle-empowerher-collection.webp"
   ],
   "words": [
     "EDIT",
     "DESIGN",
-    "PRINT",
     "DELIVER",
+    "PRINT",
+    "STREAMING SERVICES",
     "BRAND",
     "PACKAGING"
   ],
   "taglines": [
     "Raw footage turned into stories people watch",
     "Flyers, posters and logos that get you noticed",
-    "Brochures, program cards that look sharp",
     "Your event filmed, edited and handed over on time",
+    "Brochures, program cards that look sharp",
+    "Your event aired on social media platforms for your distant viewers",
     "Logos and identities people remember",
     "Packaging that sells before it is even opened"
   ]
